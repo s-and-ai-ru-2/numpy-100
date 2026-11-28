@@ -1,0 +1,39 @@
+{
+  "python_version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy_version": "2.5.5",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "source_file": "/Users/personal/Desktop/Snai/100_Numpy_exercises_with_solutions.md",
+  "published_code": "# Author: Evgeni Burovski\n#\n# COPY / VIEW BEHAVIOR \u2014 this is the key resource insight.\n#\n# Boolean-mask indexing (Z[mask]) always returns a COPY, not a view.\n#   copy = Z[(3 < Z) & (Z < 8)]   # copy is [4, 5, 6, 7]\n#   copy *= -1                     # mutates only the copy; Z is unchanged\n#\n# The in-place operator  Z[mask] *= -1  works differently: NumPy translates\n# it to  Z.__setitem__(mask, Z[mask] * -1), which writes back to the original\n# array in one step. The object identity of Z is preserved \u2014 no new array is\n# allocated.\n#\n# Concrete trace on Z = np.arange(11):\n#   mask = (3 < Z) & (Z < 8)\n#        \u2192 [F, F, F, F, T, T, T, T, F, F, F]  (strict inequalities: 3 and 8 excluded)\n#   selected indices where mask is True \u2192 [4, 5, 6, 7]\n#   Z[mask] *= -1  \u2192  values at those indices become [-4, -5, -6, -7]\n#   result \u2192 [ 0  1  2  3 -4 -5 -6 -7  8  9 10 ]\n#              ^           ^              ^\n#              unchanged   negated        3 and 8 stay positive (strict <)\n#\n# SPACE: the boolean mask is a temporary array of shape (11,) dtype bool;\n#   Z[mask] * -1 is a temporary copy of the 4 selected elements.\n#   The original Z is mutated in place \u2014 no second full-size array lives\n#   beyond the __setitem__ call.\n\nZ = np.arange(11)\nZ[(3 < Z) & (Z < 8)] *= -1\nprint(Z)\n",
+  "actual_output": "[ 0  1  2  3 -4 -5 -6 -7  8  9 10]",
+  "fixture_arange_11": {
+    "mask_true_indices": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "result": [
+      0,
+      1,
+      2,
+      3,
+      -4,
+      -5,
+      -6,
+      -7,
+      8,
+      9,
+      10
+    ],
+    "identity_preserved": true,
+    "copy_view_note": "Z[mask] returns a copy; Z[mask] *= -1 uses __setitem__ to write back"
+  },
+  "assertions": [
+    "published output == [ 0  1  2  3 -4 -5 -6 -7  8  9 10 ]  PASS",
+    "arange(11): only indices 4-7 negated, identity preserved    PASS",
+    "arange(10): same contract, identity preserved               PASS",
+    "boolean-mask copy does not mutate original                  PASS",
+    "mask intermediate state [F,F,F,F,T,T,T,T,F,F,F]            PASS",
+    "wrong-result guard: boundaries 3 and 8 not negated          PASS"
+  ]
+}

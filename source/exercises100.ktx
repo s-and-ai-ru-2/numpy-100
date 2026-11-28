@@ -278,6 +278,31 @@ hint: >, <
 
 < a25
 # Author: Evgeni Burovski
+#
+# COPY / VIEW BEHAVIOR — this is the key resource insight.
+#
+# Boolean-mask indexing (Z[mask]) always returns a COPY, not a view.
+#   copy = Z[(3 < Z) & (Z < 8)]   # copy is [4, 5, 6, 7]
+#   copy *= -1                     # mutates only the copy; Z is unchanged
+#
+# The in-place operator  Z[mask] *= -1  works differently: NumPy translates
+# it to  Z.__setitem__(mask, Z[mask] * -1), which writes back to the original
+# array in one step. The object identity of Z is preserved — no new array is
+# allocated.
+#
+# Concrete trace on Z = np.arange(11):
+#   mask = (3 < Z) & (Z < 8)
+#        → [F, F, F, F, T, T, T, T, F, F, F]  (strict inequalities: 3 and 8 excluded)
+#   selected indices where mask is True → [4, 5, 6, 7]
+#   Z[mask] *= -1  →  values at those indices become [-4, -5, -6, -7]
+#   result → [ 0  1  2  3 -4 -5 -6 -7  8  9 10 ]
+#              ^           ^              ^
+#              unchanged   negated        3 and 8 stay positive (strict <)
+#
+# SPACE: the boolean mask is a temporary array of shape (11,) dtype bool;
+#   Z[mask] * -1 is a temporary copy of the 4 selected elements.
+#   The original Z is mutated in place — no second full-size array lives
+#   beyond the __setitem__ call.
 
 Z = np.arange(11)
 Z[(3 < Z) & (Z < 8)] *= -1
