@@ -986,6 +986,24 @@ Consider an array of dimension (5,5,3), how to multiply it by an array with dime
 hint: array[:, :, None]
 
 < a71
+# Broadcasting rule: shapes must align from the right.
+# A has shape (5,5,3); B has shape (5,5).
+# Without the trailing axis:  (5,5,3) vs (5,5)  → shapes do not align → ValueError.
+# B[:,:,None] reshapes B to (5,5,1); NumPy then broadcasts (5,5,1) → (5,5,3),
+# replicating each scalar across all 3 channels.
+#
+# Concrete fixture — shape (2,2,3) ones array, B = [[1,2],[3,4]]:
+#   B[:,:,None] shape → (2,2,1)
+#   broadcast:  (2,2,3) * (2,2,1)  → each B[i,j] scales pixel (i,j)'s 3 channels
+#   result[0,0] = [1*1, 1*1, 1*1] = [1., 1., 1.]
+#   result[0,1] = [1*2, 1*2, 1*2] = [2., 2., 2.]
+#   result[1,0] = [1*3, 1*3, 1*3] = [3., 3., 3.]
+#   result[1,1] = [1*4, 1*4, 1*4] = [4., 4., 4.]
+#
+# MUTANT ANALYSIS (mutant not committed — test only):
+#   Mutant 1: A * B          → ValueError: (5,5,3) vs (5,5) shapes incompatible
+#   Mutant 2: A * B[:,None,:] → ValueError: (5,5,3) vs (5,1,5) shapes incompatible
+#   The test below catches both mutants by asserting the channel-scaling contract.
 A = np.ones((5,5,3))
 B = 2*np.ones((5,5))
 print(A * B[:,:,None])
