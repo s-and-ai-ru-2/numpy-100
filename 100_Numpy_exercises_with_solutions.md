@@ -485,10 +485,22 @@ print(Z)
 
 
 ```python
+# Step-by-step derivation of "closest value in a vector".
+# Fixture: Z = [1, 4, 8], target v = 5.
+#   1. Z - v          → [1-5, 4-5, 8-5] = [-4, -1,  3]  (signed distances)
+#   2. np.abs(...)    → [4, 1, 3]                        (unsigned distances)
+#   3. argmin()       → 1                               (index of the smallest)
+#   4. Z[index]       → 4                               (nearest value)
+# Tie policy: for target v = 6 the distances are [5, 2, 2] — elements 4 and 8
+# are equidistant. np.argmin returns the FIRST occurrence of the minimum,
+# so index 1 (value 4) wins: the lower-valued element is returned.
 Z = np.arange(100)
 v = np.random.uniform(0,100)
-index = (np.abs(Z-v)).argmin()
-print(Z[index])
+# Intermediate states, made explicit:
+d = Z - v            # signed distances, shape (100,)
+absd = np.abs(d)     # unsigned distances, shape (100,)
+index = absd.argmin()  # first index where the distance is minimal
+print(Z[index])      # the value in Z closest to v
 ```
 #### 51. Create a structured array representing a position (x,y) and a color (r,g,b) (★★☆)
 
