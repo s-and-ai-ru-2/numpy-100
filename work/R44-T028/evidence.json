@@ -1,0 +1,63 @@
+{
+  "python_version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy_version": "2.5.5",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "source_file": "/Users/personal/Desktop/Snai/100_Numpy_exercises_with_solutions.md",
+  "published_code": "# Author: Jaime Fern\u00e1ndez del R\u00edo\n# HOW IT WORKS \u2014 fixture: a=[1,2,3,4,5], n=3\n#   cumsum([1,2,3,4,5])         \u2192 [1, 3, 6, 10, 15]  (cumulative sums)\n#   ret[3:] -= ret[:-3]         \u2192 [10-1, 15-3] = [9, 12]\n#   full ret after subtraction  \u2192 [1, 3, 6, 9, 12]\n#   ret[n-1:] / n = ret[2:] / 3 \u2192 [2., 3., 4.]  \u2713\n#\n# LIMITATION 1 \u2014 oversized window (n > len(a)):\n#   ret[n:] is empty, subtraction is a no-op, ret[n-1:]/n slices past end\n#   \u2192 returns an empty array [] with NO ValueError (silent failure).\n#   Policy: callers must assert 1 <= n <= len(a) before calling.\n#\n# LIMITATION 2 \u2014 n=0 or negative:\n#   n=0 \u2192 ZeroDivisionError; n<0 \u2192 nonsensical output.\n#   Policy: n must be a positive integer; validate before calling.\n#\n# MISCONCEPTION \u2014 both implementations handle edge cases the same way:\n#   They do NOT. sliding_window_view raises ValueError for n > len(a),\n#   while the cumsum version silently returns []. Always prefer the\n#   explicit guard below when using the cumsum approach.\n\ndef moving_average(a, n=3):\n    if not (1 <= n <= len(a)):\n        raise ValueError(\n            f\"Window n={n} must satisfy 1 <= n <= len(a)={len(a)}. \"\n            \"Oversized window silently returns [] without this guard; \"\n            \"n=0 causes ZeroDivisionError; negative n is undefined.\"\n        )\n    ret = np.cumsum(a, dtype=float)\n    ret[n:] = ret[n:] - ret[:-n]\n    return ret[n - 1:] / n\n\nZ = np.arange(20)\nprint(moving_average(Z, n=3))\n\n# Author: Jeff Luo (@Jeff1999)\n# make sure your NumPy >= 1.20.0\n# sliding_window_view raises ValueError for n > len(a) \u2014 unlike cumsum above.\n\nfrom numpy.lib.stride_tricks import sliding_window_view\n\nZ = np.arange(20)\nprint(sliding_window_view(Z, window_shape=3).mean(axis=-1))\n",
+  "fixture": {
+    "input": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "n": 3,
+    "expected": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "actual": [
+      2.0,
+      3.0,
+      4.0
+    ]
+  },
+  "intermediate_states": {
+    "cumsum": [
+      1,
+      3,
+      6,
+      10,
+      15
+    ],
+    "after_subtraction": [
+      1,
+      3,
+      6,
+      9,
+      12
+    ],
+    "divided": [
+      2.0,
+      3.0,
+      4.0
+    ]
+  },
+  "failure_cases": {
+    "oversized_window_raw": "returns [] silently (no error)",
+    "oversized_window_guarded": "ValueError with policy message",
+    "n_zero": "rejected (ValueError/ZeroDivisionError)",
+    "sliding_window_view_oversized": "ValueError (unlike cumsum)"
+  },
+  "assertions": [
+    "fixture [1..5] n=3 \u2192 [2,3,4] (rtol=1e-12)              PASS",
+    "intermediate cumsum states verified                      PASS",
+    "oversized window raises ValueError under policy         PASS",
+    "n=0 rejected                                            PASS",
+    "raw cumsum returns [] silently (documented failure)      PASS",
+    "sliding_window_view raises ValueError on same input     PASS",
+    "wrong-result guard ([3,4,5]) fired                      PASS"
+  ]
+}

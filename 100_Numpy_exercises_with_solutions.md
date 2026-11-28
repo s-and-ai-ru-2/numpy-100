@@ -830,16 +830,43 @@ print(A)
 
 ```python
 # Author: Jaime Fernández del Río
+# HOW IT WORKS — fixture: a=[1,2,3,4,5], n=3
+#   cumsum([1,2,3,4,5])         → [1, 3, 6, 10, 15]  (cumulative sums)
+#   ret[3:] -= ret[:-3]         → [10-1, 15-3] = [9, 12]
+#   full ret after subtraction  → [1, 3, 6, 9, 12]
+#   ret[n-1:] / n = ret[2:] / 3 → [2., 3., 4.]  ✓
+#
+# LIMITATION 1 — oversized window (n > len(a)):
+#   ret[n:] is empty, subtraction is a no-op, ret[n-1:]/n slices past end
+#   → returns an empty array [] with NO ValueError (silent failure).
+#   Policy: callers must assert 1 <= n <= len(a) before calling.
+#
+# LIMITATION 2 — n=0 or negative:
+#   n=0 → ZeroDivisionError; n<0 → nonsensical output.
+#   Policy: n must be a positive integer; validate before calling.
+#
+# MISCONCEPTION — both implementations handle edge cases the same way:
+#   They do NOT. sliding_window_view raises ValueError for n > len(a),
+#   while the cumsum version silently returns []. Always prefer the
+#   explicit guard below when using the cumsum approach.
 
-def moving_average(a, n=3) :
+def moving_average(a, n=3):
+    if not (1 <= n <= len(a)):
+        raise ValueError(
+            f"Window n={n} must satisfy 1 <= n <= len(a)={len(a)}. "
+            "Oversized window silently returns [] without this guard; "
+            "n=0 causes ZeroDivisionError; negative n is undefined."
+        )
     ret = np.cumsum(a, dtype=float)
     ret[n:] = ret[n:] - ret[:-n]
     return ret[n - 1:] / n
+
 Z = np.arange(20)
 print(moving_average(Z, n=3))
 
 # Author: Jeff Luo (@Jeff1999)
 # make sure your NumPy >= 1.20.0
+# sliding_window_view raises ValueError for n > len(a) — unlike cumsum above.
 
 from numpy.lib.stride_tricks import sliding_window_view
 
