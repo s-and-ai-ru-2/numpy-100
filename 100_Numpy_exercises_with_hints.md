@@ -177,7 +177,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 64. Consider a given vector, how to add 1 to each element indexed by a second vector (be careful with repeated indices)? (★★★)
 `hint: np.bincount | np.add.at`
 #### 65. How to accumulate elements of a vector (X) to an array (F) based on an index list (I)? (★★★)
-`hint: np.bincount`
+`np.bincount(I, weights=X) allocates a new array up to max(I)+1. Alternatively, np.add.at(F, I, X) accumulates unbuffered in-place into an existing array, ensuring repeated indices are not lost.`
 #### 66. Considering a (w,h,3) image of (dtype=ubyte), compute the number of unique colors (★★☆)
 `hint: np.unique`
 #### 67. Considering a four dimensions array, how to get sum over the last two axis at once? (★★★)

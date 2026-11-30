@@ -687,15 +687,33 @@ np.add.at(Z, I, 1)
 print(Z)
 ```
 #### 65. How to accumulate elements of a vector (X) to an array (F) based on an index list (I)? (★★★)
-`hint: np.bincount`
+`np.bincount(I, weights=X) allocates a new array up to max(I)+1. Alternatively, np.add.at(F, I, X) accumulates unbuffered in-place into an existing array, ensuring repeated indices are not lost.`
 
 ```python
-# Author: Alan G Isaac
+# Based on the example by Alan G Isaac
+import numpy as np
 
-X = [1,2,3,4,5,6]
-I = [1,3,9,3,4,1]
-F = np.bincount(I,X)
+# Method 1 (Source): np.bincount allocates a new array of length max(I)+1
+# and accumulates weights into each bin.
+X = [1, 2, 3, 4, 5, 6]
+I = [1, 3, 9, 3, 4, 1]
+F = np.bincount(I, X)
 print(F)
+
+# Method 2 (Alternative): np.add.at performs unbuffered in-place accumulation.
+# Unlike buffered indexing (F[I] += X which loses duplicate updates),
+# np.add.at accumulates all repeated indices into pre-allocated storage.
+F_alt = np.zeros(len(F))
+np.add.at(F_alt, I, X)
+print(F_alt)
+
+# Verification with repeated index fixture: X=[2,3,4], I=[0,0,1]
+# Index 0 receives 2 + 3 = 5; index 1 receives 4. Result: [5, 4]
+X_test = [2, 3, 4]
+I_test = [0, 0, 1]
+F_test = np.zeros(2, dtype=int)
+np.add.at(F_test, I_test, X_test)
+print(F_test)
 ```
 #### 66. Considering a (w,h,3) image of (dtype=ubyte), compute the number of unique colors (★★☆)
 `hint: np.unique`
