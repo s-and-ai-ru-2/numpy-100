@@ -2,10 +2,14 @@
 Import the numpy package under the name `np` (★☆☆)
 
 < h1
-hint: import … as
+Use import ... as ... to create the alias. With the default positive step, arange excludes its stop value.
 
 < a1
 import numpy as np
+
+print(np.arange(3).tolist())  # [0, 1, 2]
+# With start 0 and a positive step, there is no value below stop 0.
+print(np.arange(0).tolist())  # []
 
 < q2
 Print the numpy version and the configuration (★☆☆)
