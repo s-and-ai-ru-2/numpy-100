@@ -1061,23 +1061,33 @@ print(sliding_window_view(Z, window_shape=3).mean(axis=-1))
 Consider a one-dimensional array Z, build a two-dimensional array whose first row is (Z[0],Z[1],Z[2]) and each subsequent row is  shifted by 1 (last row should be (Z[-3],Z[-2],Z[-1]) (★★★)
 
 < h76
-hint: from numpy.lib import stride_tricks, from numpy.lib.stride_tricks import sliding_window_view (np>=1.20.0)
+For a 1D input and a positive width up to its length, sliding_window_view returns overlapping read-only rows.
 
 < a76
-# Author: Joe Kington / Erik Rigtorp
-from numpy.lib import stride_tricks
+# Original stride example: Joe Kington / Erik Rigtorp
+# sliding_window_view example: Jeff Luo (@Jeff1999)
+import numpy as np
+from numpy.lib.stride_tricks import as_strided, sliding_window_view
 
-def rolling(a, window):
-    shape = (a.size - window + 1, window)
-    strides = (a.strides[0], a.strides[0])
-    return stride_tricks.as_strided(a, shape=shape, strides=strides)
-Z = rolling(np.arange(10), 3)
-print(Z)
 
-# Author: Jeff Luo (@Jeff1999)
+def rolling(a, width):
+    if a.ndim != 1 or not 1 <= width <= a.size:
+        raise ValueError("expected a 1D array and a width from 1 to its length")
+    step = a.strides[0]
+    return as_strided(
+        a, shape=(a.size - width + 1, width), strides=(step, step),
+        writeable=False,
+    )
 
-Z = np.arange(10)
-print(sliding_window_view(Z, window_shape=3))
+
+a = np.arange(5)
+width = 3
+windows = sliding_window_view(a, width)
+# For a 1D array of length n and width w, shape is (n - w + 1, w).
+# Entry (i, j) equals a[i + j]. Both views share the input memory.
+print(windows.tolist())  # [[0, 1, 2], [1, 2, 3], [2, 3, 4]]
+print(np.shares_memory(a, windows))  # True
+np.testing.assert_array_equal(rolling(a, width), windows)
 
 < q77
 How to negate a boolean, or to change the sign of a float inplace? (★★★)
