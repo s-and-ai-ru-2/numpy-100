@@ -1,0 +1,100 @@
+{
+  "task_id": "R44-T047",
+  "exercise": 58,
+  "tools": {
+    "python": "3.13.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5"
+  },
+  "inputs": {
+    "X_fixture": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        6
+      ]
+    ],
+    "X_rand_shape": [
+      5,
+      10
+    ]
+  },
+  "intermediates": {
+    "row_means_1d": [
+      2.0,
+      4.0
+    ],
+    "row_means_1d_shape": [
+      2
+    ],
+    "row_means_keepdims": [
+      [
+        2.0
+      ],
+      [
+        4.0
+      ]
+    ],
+    "row_means_keepdims_shape": [
+      2,
+      1
+    ]
+  },
+  "expected": {
+    "Y_fixture": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ],
+    "Y_fixture_row_means": [
+      0.0,
+      0.0
+    ]
+  },
+  "actual": {
+    "Y_fixture": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ],
+    "Y_fixture_older": [
+      [
+        -1.0,
+        1.0
+      ],
+      [
+        -2.0,
+        2.0
+      ]
+    ],
+    "Y_fixture_row_means": [
+      0.0,
+      0.0
+    ],
+    "misbroadcast_without_keepdims": [
+      [
+        -1.0,
+        -1.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "mutated_returncode": 1,
+    "mutated_rejected": true
+  }
+}

@@ -752,20 +752,42 @@ print(Z)
 Subtract the mean of each row of a matrix (★★☆)
 
 < h58
-hint: mean(axis=,keepdims=)
+hint: mean(axis=1, keepdims=True) keeps shape (m, 1) so row means broadcast across columns (older NumPy: .mean(axis=1).reshape(-1, 1)); each resulting row has mean 0
 
 < a58
 # Author: Warren Weckesser
+import numpy as np
 
-X = np.random.rand(5, 10)
+# Step-by-step derivation on fixture X = [[1, 3], [2, 6]] (shape (2, 2)):
+# 1. X.mean(axis=1) reduces across columns -> shape (2,): [2., 4.]
+#    (Subtracting 1D shape (2,) from (2, 2) would align trailing axes and subtract per column.)
+# 2. keepdims=True (or .reshape(-1, 1)) preserves axis 1 -> shape (2, 1): [[2.], [4.]]
+# 3. Broadcasting (2, 2) - (2, 1) expands row means across columns:
+#    [[1, 3], [2, 6]] - [[2., 2.], [4., 4.]] = [[-1., 1.], [-2., 2.]]
+# 4. Each centered row now has mean 0: [(-1+1)/2, (-2+2)/2] = [0., 0.]
+X_fixture = np.array([[1, 3], [2, 6]])
+row_means_1d = X_fixture.mean(axis=1)
+row_means = X_fixture.mean(axis=1, keepdims=True)
+Y_fixture = X_fixture - row_means
+Y_fixture_older = X_fixture - row_means_1d.reshape(-1, 1)
+print(Y_fixture)
+print(Y_fixture.mean(axis=1))
+
+# Original (5, 10) random.rand example with isolated RNG state for reproducibility
+rng_state = np.random.get_state()
+try:
+    np.random.seed(0)
+    X = np.random.rand(5, 10)
+finally:
+    np.random.set_state(rng_state)
 
 # Recent versions of numpy
 Y = X - X.mean(axis=1, keepdims=True)
 
 # Older versions of numpy
-Y = X - X.mean(axis=1).reshape(-1, 1)
+Y_old = X - X.mean(axis=1).reshape(-1, 1)
 
-print(Y)
+print(np.allclose(Y, Y_old) and np.allclose(Y.mean(axis=1), 0.0))
 
 < q59
 How to sort an array by the nth column? (★★☆)
