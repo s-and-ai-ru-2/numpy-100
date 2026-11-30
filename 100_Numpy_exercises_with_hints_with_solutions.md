@@ -618,22 +618,27 @@ print(Z)
 print(Z[Z[:,1].argsort()])
 ```
 #### 60. How to tell if a given 2D array has null columns? (★★☆)
-`hint: any, ~`
+`Compare with zero and reduce down the rows with all(axis=0). For missing values, reduce the mask from np.isnan in the same way.`
 
 ```python
-# Author: Warren Weckesser
+# Based on the null-column example by Warren Weckesser
+import numpy as np
 
-# null : 0 
-Z = np.random.randint(0,3,(3,10))
-print((~Z.any(axis=0)).any())
 
-# null : np.nan
-Z=np.array([
-    [0,1,np.nan],
-    [1,2,np.nan],
-    [4,5,np.nan]
-])
-print(np.isnan(Z).all(axis=0))
+def all_zero_columns(values):
+    return np.flatnonzero((values == 0).all(axis=0))
+
+
+Z = np.array([[1, 0, 2], [3, 0, 4]])
+# The all-zero mask is [False, True, False]. Indexing starts at 0.
+print(all_zero_columns(Z).tolist())  # [1]
+
+partial = np.array([[1, 0, 2], [3, 5, 4]])
+# One zero is insufficient. The second row has a 5 in that column.
+print(all_zero_columns(partial).tolist())  # []
+
+missing = np.array([[0, 1, np.nan], [1, 2, np.nan], [4, 5, np.nan]])
+print(np.isnan(missing).all(axis=0).tolist())  # [False, False, True]
 ```
 #### 61. Find the nearest value from a given value in an array (★★☆)
 `hint: np.abs, argmin, flat`
