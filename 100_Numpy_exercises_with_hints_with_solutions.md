@@ -802,17 +802,41 @@ A[[0,1]] = A[[1,0]]
 print(A)
 ```
 #### 73. Consider a set of 10 triplets describing 10 triangles (with shared vertices), find the set of unique line segments composing all the  triangles (★★★)
-`hint: repeat, np.roll, np.sort, view, np.unique`
+`hint: repeat(2, axis=1) and np.roll(..., -1, axis=1) pair adjacent vertices into directed edges; np.sort(..., axis=1) normalizes endpoint order (u <= v) before structured-dtype view and np.unique deduplicate undirected edges`
 
 ```python
 # Author: Nicolas P. Rougier
+import numpy as np
 
-faces = np.random.randint(0,100,(10,3))
-F = np.roll(faces.repeat(2,axis=1),-1,axis=1)
-F = F.reshape(len(F)*3,2)
-F = np.sort(F,axis=1)
-G = F.view( dtype=[('p0',F.dtype),('p1',F.dtype)] )
-G = np.unique(G)
+
+def unique_undirected_edges(faces):
+    # 1. Repeat each vertex twice and shift left by 1 to form cyclic pairs (v0,v1), (v1,v2), (v2,v0).
+    edges = np.roll(faces.repeat(2, axis=1), -1, axis=1)
+    edges = edges.reshape(len(edges) * 3, 2)
+    # 2. Normalize endpoint order (u <= v) so shared edges like (1, 2) and (2, 1) match.
+    edges = np.sort(edges, axis=1)
+    # 3. View each 2-element row as a structured record so np.unique deduplicates whole edges.
+    packed = edges.view(dtype=[('p0', edges.dtype), ('p1', edges.dtype)])
+    return np.unique(packed)
+
+
+# Concrete two-triangle fixture: (0, 1, 2) and (2, 1, 3) share edge {1, 2}
+# Directed edges before sort: [[0,1], [1,2], [2,0], [2,1], [1,3], [3,2]] (6 directed edges)
+# Normalized edges after sort: [[0,1], [1,2], [0,2], [1,2], [1,3], [2,3]]
+# Unique undirected edges: [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3)] (5 edges)
+fixture_faces = np.array([[0, 1, 2], [2, 1, 3]])
+G_fixture = unique_undirected_edges(fixture_faces)
+print("fixture unique edges:", len(G_fixture), G_fixture.tolist())
+
+# Reproducible 10-triangle random.randint example with isolated RNG state
+rng_state = np.random.get_state()
+try:
+    np.random.seed(0)
+    faces = np.random.randint(0, 100, (10, 3))
+finally:
+    np.random.set_state(rng_state)
+
+G = unique_undirected_edges(faces)
 print(G)
 ```
 #### 74. Given a sorted array C that corresponds to a bincount, how to produce an array A such that np.bincount(A) == C? (★★★)

@@ -193,7 +193,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 72. How to swap two rows of an array? (★★★)
 `hint: array[[]] = array[[]]`
 #### 73. Consider a set of 10 triplets describing 10 triangles (with shared vertices), find the set of unique line segments composing all the  triangles (★★★)
-`hint: repeat, np.roll, np.sort, view, np.unique`
+`hint: repeat(2, axis=1) and np.roll(..., -1, axis=1) pair adjacent vertices into directed edges; np.sort(..., axis=1) normalizes endpoint order (u <= v) before structured-dtype view and np.unique deduplicate undirected edges`
 #### 74. Given a sorted array C that corresponds to a bincount, how to produce an array A such that np.bincount(A) == C? (★★★)
 `hint: np.repeat`
 #### 75. How to compute averages using a sliding window over an array? (★★★)
