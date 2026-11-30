@@ -1230,8 +1230,44 @@ print(np.unpackbits(I[:, np.newaxis], axis=1))
 
 ```python
 # Author: Jaime Fernández del Río
+import numpy as np
 
-Z = np.random.randint(0,2,(6,3))
+# Source contract: sorted order (lexicographical), NOT first-appearance source order.
+# On Z_fixture = [[1, 2], [1, 2], [2, 1]], there are 2 unique rows: [[1, 2], [2, 1]].
+Z_fixture = np.array([[1, 2], [1, 2], [2, 1]])
+T_fixture = np.ascontiguousarray(Z_fixture).view(
+    np.dtype((np.void, Z_fixture.dtype.itemsize * Z_fixture.shape[1]))
+)
+_, idx_fixture = np.unique(T_fixture, return_index=True)
+print("fixture sorted:", Z_fixture[idx_fixture].tolist())
+
+# Order contrast: for [[2, 1], [1, 2], [2, 1]], both methods return sorted [[1, 2], [2, 1]]
+# (idx = [1, 0]); first-appearance source order requires Z[np.sort(idx)].
+Z_reordered = np.array([[2, 1], [1, 2], [2, 1]])
+print("reordered axis=0 (sorted):", np.unique(Z_reordered, axis=0).tolist())
+
+# Failure/limitation & shape/type contrasts:
+# 1. Empty rows (0, 2) -> total operation returning shape (0, 2).
+# 2. Zero columns (2, 0): axis=0 yields shape (1, 0), whereas void view yields (0, 0).
+# 3. Raw-byte void view treats -0.0 and +0.0 as distinct bytes, unlike value equality.
+# 4. Calling .view() without np.ascontiguousarray() when the last axis is non-contiguous (e.g. Z[:, ::2] or Z.T) raises ValueError.
+Z_zero_rows = np.empty((0, 2), dtype=int)
+Z_zero_cols = np.empty((2, 0), dtype=int)
+T_zero_cols = np.ascontiguousarray(Z_zero_cols).view(
+    np.dtype((np.void, Z_zero_cols.dtype.itemsize * Z_zero_cols.shape[1]))
+)
+_, idx_zero_cols = np.unique(T_zero_cols, return_index=True)
+print("empty (0,2):", np.unique(Z_zero_rows, axis=0).shape)
+print("zero-col (2,0) axis=0 vs void:", np.unique(Z_zero_cols, axis=0).shape, Z_zero_cols[idx_zero_cols].shape)
+
+# Reproducible (6, 3) random.randint example with isolated RNG state
+rng_state = np.random.get_state()
+try:
+    np.random.seed(0)
+    Z = np.random.randint(0, 2, (6, 3))
+finally:
+    np.random.set_state(rng_state)
+
 T = np.ascontiguousarray(Z).view(np.dtype((np.void, Z.dtype.itemsize * Z.shape[1])))
 _, idx = np.unique(T, return_index=True)
 uZ = Z[idx]
@@ -1239,8 +1275,8 @@ print(uZ)
 
 # Author: Andreas Kouzelis
 # NumPy >= 1.13
-uZ = np.unique(Z, axis=0)
-print(uZ)
+uZ_axis0 = np.unique(Z, axis=0)
+print(uZ_axis0)
 ```
 #### 97. Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function (★★★)
 

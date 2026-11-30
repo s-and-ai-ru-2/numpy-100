@@ -239,7 +239,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 95. Convert a vector of ints into a matrix binary representation (★★★)
 `hint: np.unpackbits`
 #### 96. Given a two dimensional array, how to extract unique rows? (★★★)
-`hint: np.ascontiguousarray | np.unique`
+`hint: np.unique(Z, axis=0) (or np.ascontiguousarray(Z).view(np.dtype((np.void, ...)))) returns unique rows in sorted lexicographical order, not source order; byte-view fails on zero-column (n, 0) shapes and treats -0.0 != 0.0`
 #### 97. Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function (★★★)
 `hint: np.einsum`
 #### 98. Considering a path described by two vectors (X,Y), how to sample it using equidistant samples (★★★)?
