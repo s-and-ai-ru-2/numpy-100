@@ -44,10 +44,40 @@ print("%d bytes" % Z.nbytes)
 How to get the documentation of the numpy add function from the command line? (★☆☆)
 
 < h5
-hint: np.info
+hint: np.info(np.add) is an O(1) ufunc docstring/metadata lookup runnable via python -c "import numpy; numpy.info(numpy.add)"; np.add allocates a new O(N) output array unless out= reuses an existing buffer
 
 < a5
-!python -c "import numpy; numpy.info(numpy.add)"
+# Command line: python -c "import numpy; numpy.info(numpy.add)"
+# (In Jupyter notebooks: !python -c "import numpy; numpy.info(numpy.add)")
+import subprocess
+import sys
+import numpy as np
+
+# 1. Capture CLI help for np.add; numpy.info performs a fixed-cost O(1) metadata/docstring lookup.
+proc = subprocess.run(
+    [sys.executable, "-c", "import numpy; numpy.info(numpy.add)"],
+    check=True,
+    capture_output=True,
+    text=True,
+)
+help_text = proc.stdout
+first_line = next((line for line in help_text.splitlines() if line.strip()), "")
+print("ufunc:", np.add.__name__, "| is ufunc:", isinstance(np.add, np.ufunc))
+print("signature:", first_line)
+
+# 2. Time/space & copy/view behavior:
+# - Passing Python lists ([1, 2], [3, 4]) coerces/copies inputs into temporary buffers
+#   and allocates a new O(N) output array (no memory shared with inputs).
+# - Passing out=buf writes element-wise in O(N) time directly into buf (zero extra array allocation).
+a = np.array([1, 2])
+b = np.array([3, 4])
+sum_new = np.add([1, 2], [3, 4])
+buf = np.empty_like(a)
+sum_inplace = np.add(a, b, out=buf)
+
+print("add([1, 2], [3, 4]):", sum_new)
+print("new output shares memory with a:", np.shares_memory(sum_new, a))
+print("out=buf aliases buf:", sum_inplace is buf and np.shares_memory(sum_inplace, buf))
 
 < q6
 Create a null vector of size 10 but the fifth value which is 1 (★☆☆)

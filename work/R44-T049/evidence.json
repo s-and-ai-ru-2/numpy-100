@@ -1,0 +1,47 @@
+{
+  "task_id": "R44-T049",
+  "exercise": 5,
+  "tools": {
+    "python": "3.13.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5"
+  },
+  "inputs": {
+    "help_command": "import numpy; numpy.info(numpy.add)",
+    "add_inputs": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "experiment_n": 100000,
+    "experiment_dtype": "float64",
+    "experiment_array_nbytes": 800000
+  },
+  "expected": {
+    "ufunc_name": "add",
+    "add_result": [
+      4,
+      6
+    ],
+    "new_output_shares_memory": false,
+    "out_buf_aliases_buf": true
+  },
+  "actual": {
+    "ufunc_name": "add",
+    "help_signature_line": "add(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature])",
+    "add_result": [
+      4,
+      6
+    ],
+    "new_output_shares_memory": false,
+    "out_buf_aliases_buf": true,
+    "tracemalloc_new_alloc_bytes": 800096,
+    "tracemalloc_out_buf_bytes": 0,
+    "wrong_result_rejected": true
+  }
+}
