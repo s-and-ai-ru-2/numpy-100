@@ -1,0 +1,239 @@
+{
+  "actual": {
+    "cast_result": [
+      0.0
+    ],
+    "cast_warning_categories": [
+      "RuntimeWarning"
+    ],
+    "division": "nan",
+    "division_warning_categories": [
+      "RuntimeWarning"
+    ],
+    "floor_division": 0,
+    "floor_division_warning_categories": [
+      "RuntimeWarning"
+    ],
+    "variations": [
+      {
+        "denominator": 0,
+        "floor_division": 0,
+        "numerator": 0,
+        "true_division": "nan",
+        "true_division_is_nan": true,
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      },
+      {
+        "denominator": 0.0,
+        "floor_division": "nan",
+        "numerator": 0.0,
+        "true_division": "nan",
+        "true_division_is_nan": true,
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      },
+      {
+        "denominator": -0.0,
+        "floor_division": "nan",
+        "numerator": 0.0,
+        "true_division": "nan",
+        "true_division_is_nan": true,
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      },
+      {
+        "denominator": 0.0,
+        "floor_division": "nan",
+        "numerator": -0.0,
+        "true_division": "nan",
+        "true_division_is_nan": true,
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      },
+      {
+        "denominator": [
+          0,
+          0,
+          0
+        ],
+        "floor_division": [
+          0,
+          0,
+          0
+        ],
+        "numerator": [
+          0,
+          0,
+          0
+        ],
+        "true_division": [
+          "nan",
+          "nan",
+          "nan"
+        ],
+        "true_division_is_nan": [
+          true,
+          true,
+          true
+        ],
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      },
+      {
+        "denominator": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "floor_division": [
+          [
+            "nan",
+            "nan"
+          ],
+          [
+            "nan",
+            "nan"
+          ]
+        ],
+        "numerator": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "true_division": [
+          [
+            "nan",
+            "nan"
+          ],
+          [
+            "nan",
+            "nan"
+          ]
+        ],
+        "true_division_is_nan": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "warning_categories": [
+          "RuntimeWarning",
+          "RuntimeWarning"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "bounded_variation_invariants": [
+      "true division of zero by zero is nan",
+      "integer floor division of zero by zero is zero",
+      "floating floor division of zero by zero is nan",
+      "all captured NumPy warnings are RuntimeWarning"
+    ],
+    "cast_result": "one finite float; numeric value is NumPy-version/platform dependent",
+    "cast_warning_categories": [
+      "RuntimeWarning"
+    ],
+    "division": "nan",
+    "division_warning_categories": [
+      "RuntimeWarning"
+    ],
+    "floor_division": 0,
+    "floor_division_warning_categories": [
+      "RuntimeWarning"
+    ]
+  },
+  "inputs": {
+    "bounded_variations": [
+      {
+        "denominator": 0,
+        "numerator": 0
+      },
+      {
+        "denominator": 0.0,
+        "numerator": 0.0
+      },
+      {
+        "denominator": -0.0,
+        "numerator": 0.0
+      },
+      {
+        "denominator": 0.0,
+        "numerator": -0.0
+      },
+      {
+        "denominator": [
+          0,
+          0,
+          0
+        ],
+        "numerator": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "denominator": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "numerator": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "fixture": "np.array(0)/np.array(0); np.array(0)//np.array(0); np.array([np.nan]).astype(int).astype(float)"
+  },
+  "published_example_stdout": "division_result: nan\ndivision_is_nan: True\ndivision_is_inf: False\ndivision_warnings: [{'category': 'RuntimeWarning', 'message': 'invalid value encountered in divide'}]\nfloor_division_result: 0\nfloor_division_is_nan: False\nfloor_division_is_inf: False\nfloor_division_warnings: [{'category': 'RuntimeWarning', 'message': 'divide by zero encountered in floor_divide'}]\ncast_result: [0.0]\ncast_warnings: [{'category': 'RuntimeWarning', 'message': 'invalid value encountered in cast'}]\nCHECK_RESULTS={\"cast_result\": [0.0], \"cast_warning_categories\": [\"RuntimeWarning\"], \"division\": \"nan\", \"division_warning_categories\": [\"RuntimeWarning\"], \"floor_division\": 0, \"floor_division_warning_categories\": [\"RuntimeWarning\"], \"variations\": [{\"denominator\": 0, \"floor_division\": 0, \"numerator\": 0, \"true_division\": \"nan\", \"true_division_is_nan\": true, \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}, {\"denominator\": 0.0, \"floor_division\": \"nan\", \"numerator\": 0.0, \"true_division\": \"nan\", \"true_division_is_nan\": true, \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}, {\"denominator\": -0.0, \"floor_division\": \"nan\", \"numerator\": 0.0, \"true_division\": \"nan\", \"true_division_is_nan\": true, \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}, {\"denominator\": 0.0, \"floor_division\": \"nan\", \"numerator\": -0.0, \"true_division\": \"nan\", \"true_division_is_nan\": true, \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}, {\"denominator\": [0, 0, 0], \"floor_division\": [0, 0, 0], \"numerator\": [0, 0, 0], \"true_division\": [\"nan\", \"nan\", \"nan\"], \"true_division_is_nan\": [true, true, true], \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}, {\"denominator\": [[0.0, 0.0], [0.0, 0.0]], \"floor_division\": [[\"nan\", \"nan\"], [\"nan\", \"nan\"]], \"numerator\": [[0.0, 0.0], [0.0, 0.0]], \"true_division\": [[\"nan\", \"nan\"], [\"nan\", \"nan\"]], \"true_division_is_nan\": [[true, true], [true, true]], \"warning_categories\": [\"RuntimeWarning\", \"RuntimeWarning\"]}]}\n",
+  "source_blocks": {
+    "a28": "import warnings\n\ndef capture_result(operation):\n    with warnings.catch_warnings(record=True) as caught:\n        warnings.simplefilter(\"always\")\n        with np.errstate(divide=\"warn\", invalid=\"warn\"):\n            result = operation()\n    warnings_seen = [\n        {\"category\": warning.category.__name__, \"message\": str(warning.message)}\n        for warning in caught\n    ]\n    return result, warnings_seen\n\ndivision, division_warnings = capture_result(lambda: np.array(0) / np.array(0))\nfloor_division, floor_division_warnings = capture_result(lambda: np.array(0) // np.array(0))\ncast_result, cast_warnings = capture_result(\n    lambda: np.array([np.nan]).astype(int).astype(float)\n)\n\nprint(\"division_result:\", division)\nprint(\"division_is_nan:\", bool(np.isnan(division)))\nprint(\"division_is_inf:\", bool(np.isinf(division)))\nprint(\"division_warnings:\", division_warnings)\nprint(\"floor_division_result:\", floor_division)\nprint(\"floor_division_is_nan:\", bool(np.isnan(floor_division)))\nprint(\"floor_division_is_inf:\", bool(np.isinf(floor_division)))\nprint(\"floor_division_warnings:\", floor_division_warnings)\nprint(\"cast_result:\", cast_result.tolist())\nprint(\"cast_warnings:\", cast_warnings)",
+    "h28": "For this integer-scalar fixture, true division of zero by zero produces `nan` with an invalid-operation warning, while floor division returns integer zero with a divide-by-zero warning. Casting `nan` to `int` raises an invalid-cast warning and cannot preserve `nan`; the resulting integer value is NumPy-version/platform dependent (it is `0` with NumPy 2.5.5 here), and converting it to `float` is finite. Check `nan` with `np.isnan` and infinity with `np.isinf`, since `nan == nan` is false. Do not treat the cast's numeric result as a portable `nan` representation.",
+    "q28": "What are the result of the following expressions? (\u2605\u2606\u2606)\n```python\nnp.array(0) / np.array(0)\nnp.array(0) // np.array(0)\nnp.array([np.nan]).astype(int).astype(float)\n```"
+  },
+  "task": "R44-T044",
+  "tool_versions": {
+    "mdutils": "1.8.1",
+    "nbformat": "5.11.1",
+    "numpy": "2.5.5",
+    "python": "3.15.2"
+  }
+}

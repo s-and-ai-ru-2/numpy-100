@@ -267,9 +267,35 @@ np.array([np.nan]).astype(int).astype(float)
 
 
 ```python
-print(np.array(0) / np.array(0))
-print(np.array(0) // np.array(0))
-print(np.array([np.nan]).astype(int).astype(float))
+import warnings
+
+def capture_result(operation):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        with np.errstate(divide="warn", invalid="warn"):
+            result = operation()
+    warnings_seen = [
+        {"category": warning.category.__name__, "message": str(warning.message)}
+        for warning in caught
+    ]
+    return result, warnings_seen
+
+division, division_warnings = capture_result(lambda: np.array(0) / np.array(0))
+floor_division, floor_division_warnings = capture_result(lambda: np.array(0) // np.array(0))
+cast_result, cast_warnings = capture_result(
+    lambda: np.array([np.nan]).astype(int).astype(float)
+)
+
+print("division_result:", division)
+print("division_is_nan:", bool(np.isnan(division)))
+print("division_is_inf:", bool(np.isinf(division)))
+print("division_warnings:", division_warnings)
+print("floor_division_result:", floor_division)
+print("floor_division_is_nan:", bool(np.isnan(floor_division)))
+print("floor_division_is_inf:", bool(np.isinf(floor_division)))
+print("floor_division_warnings:", floor_division_warnings)
+print("cast_result:", cast_result.tolist())
+print("cast_warnings:", cast_warnings)
 ```
 #### 29. How to round away from zero a float array ? (★☆☆)
 
