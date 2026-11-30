@@ -1,0 +1,46 @@
+{
+  "task": "R44-T043",
+  "source": "source/exercises100.ktx#a41",
+  "source_sha256": "81bef2691984193cecdb1193c93c9582d52439ec5bad33657a49d94fafc43004",
+  "input": {
+    "integer_values": [
+      1,
+      2,
+      3
+    ],
+    "float_values": [
+      0.25,
+      -1.5,
+      2.0,
+      0.125
+    ],
+    "timed_array": "the same fixed float_values array",
+    "timing_repeats": 3,
+    "calls_per_repeat": 10000
+  },
+  "expected": {
+    "integer_sum": 6,
+    "float_sum": 0.875,
+    "fixed_stdout_lines": [
+      "arange 0..9: 45",
+      "integer [1, 2, 3]: 6 6",
+      "float [0.25, -1.5, 2.0, 0.125]: 0.875 0.875"
+    ],
+    "rtol": 0,
+    "atol": 1e-12
+  },
+  "actual": {
+    "stdout": "arange 0..9: 45\ninteger [1, 2, 3]: 6 6\nfloat [0.25, -1.5, 2.0, 0.125]: 0.875 0.875\nlocal best of 3, 4 float values (ns/call): add.reduce=163; np.sum=497\n",
+    "stderr": "",
+    "returncode": 0,
+    "timing": {
+      "add_reduce_ns_per_call": 163,
+      "np_sum_ns_per_call": 497,
+      "interpretation": "local measurement only; not a universal speed claim"
+    }
+  },
+  "tools": {
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "numpy": "2.5.5"
+  }
+}

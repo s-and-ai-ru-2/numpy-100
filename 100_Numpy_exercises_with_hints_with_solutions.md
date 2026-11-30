@@ -391,13 +391,48 @@ Z.sort()
 print(Z)
 ```
 #### 41. How to sum a small array faster than np.sum? (★★☆)
-`hint: np.add.reduce`
+`hint: compare np.add.reduce(values) with np.sum(values)`
 
 ```python
 # Author: Evgeni Burovski
 
+# Both methods reduce the same input array to one scalar. np.add.reduce makes
+# the add-ufunc reduction explicit; np.sum is the familiar high-level helper.
+# They create no intermediate partial-sum array, and timing depends on the
+# input and NumPy build rather than one method always being faster.
 Z = np.arange(10)
-np.add.reduce(Z)
+print("arange 0..9:", np.add.reduce(Z))
+
+# Compare both methods on the same integer fixture before timing.
+int_values = np.array([1, 2, 3], dtype=np.int64)
+int_reduce = np.add.reduce(int_values)
+int_sum = np.sum(int_values)
+np.testing.assert_array_equal(int_reduce, 6)
+np.testing.assert_array_equal(int_sum, 6)
+print("integer [1, 2, 3]:", int_reduce, int_sum)
+
+# Use a fixed float fixture and an explicit tolerance for both results.
+float_values = np.array([0.25, -1.5, 2.0, 0.125], dtype=np.float64)
+float_reduce = np.add.reduce(float_values)
+float_sum = np.sum(float_values)
+np.testing.assert_allclose(float_reduce, 0.875, rtol=0, atol=1e-12)
+np.testing.assert_allclose(float_sum, 0.875, rtol=0, atol=1e-12)
+np.testing.assert_allclose(float_reduce, float_sum, rtol=0, atol=1e-12)
+print("float [0.25, -1.5, 2.0, 0.125]:", f"{float_reduce:.3f}", f"{float_sum:.3f}")
+
+# Report a local microbenchmark; these measurements are not a universal ranking.
+import timeit
+
+number = 10000
+repeat = 3
+reduce_times = timeit.repeat(lambda: np.add.reduce(float_values), number=number, repeat=repeat)
+sum_times = timeit.repeat(lambda: np.sum(float_values), number=number, repeat=repeat)
+reduce_ns = min(reduce_times) / number * 1e9
+sum_ns = min(sum_times) / number * 1e9
+print(
+    "local best of 3, 4 float values (ns/call): "
+    f"add.reduce={reduce_ns:.0f}; np.sum={sum_ns:.0f}"
+)
 ```
 #### 42. Consider two random arrays A and B, check if they are equal (★★☆)
 `hint: np.allclose, np.array_equal`
