@@ -639,10 +639,21 @@ print(np.isnan(Z).all(axis=0))
 
 
 ```python
-Z = np.random.uniform(0,1,10)
-z = 0.5
+import numpy as np
+
+# Deterministic fixture: for [1, 4, 8] with target 5, distances are [4, 1, 3] -> yields 4
+Z = np.array([1, 4, 8])
+z = 5
 m = Z.flat[np.abs(Z - z).argmin()]
 print(m)
+
+# Equidistant tie: target 5 with equidistant values [4, 6] (distances |4-5| == |6-5| == 1).
+# argmin breaks ties by returning the index of the first occurrence.
+tie_first = np.array([4, 6])
+print(tie_first.flat[np.abs(tie_first - 5).argmin()])
+
+tie_second = np.array([6, 4])
+print(tie_second.flat[np.abs(tie_second - 5).argmin()])
 ```
 #### 62. Considering two arrays with shape (1,3) and (3,1), how to compute their sum using an iterator? (★★☆)
 
