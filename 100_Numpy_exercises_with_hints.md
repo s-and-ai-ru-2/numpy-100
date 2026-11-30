@@ -97,7 +97,7 @@ np.array([np.nan]).astype(int).astype(float)
 ```
 `No hints provided...`
 #### 29. How to round away from zero a float array ? (★☆☆)
-`hint: np.uniform, np.copysign, np.ceil, np.abs, np.where`
+`Rounding away from zero satisfies invariant: sign(y) == sign(x), |y| == ceil(|x|), and 0 <= |y| - |x| < 1. Implemented via np.copysign(np.ceil(np.abs(Z)), Z) or np.where(Z > 0, np.ceil(Z), np.floor(Z)).`
 #### 30. How to find common values between two arrays? (★☆☆)
 `hint: np.intersect1d`
 #### 31. How to ignore all numpy warnings (not recommended)? (★☆☆)

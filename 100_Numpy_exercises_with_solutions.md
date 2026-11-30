@@ -275,13 +275,21 @@ print(np.array([np.nan]).astype(int).astype(float))
 
 
 ```python
-# Author: Charles R Harris
+# Based on the example by Charles R Harris
+import numpy as np
 
-Z = np.random.uniform(-10,+10,10)
-print(np.copysign(np.ceil(np.abs(Z)), Z))
 
-# More readable but less efficient
-print(np.where(Z>0, np.ceil(Z), np.floor(Z)))
+def round_away(values):
+    # Invariant: |round_away(x)| == ceil(|x|) and sign(round_away(x)) == sign(x)
+    return np.copysign(np.ceil(np.abs(values)), values)
+
+
+# Primary fixture: [-1.2, -0.2, 0, 0.2, 1.2] rounds away from zero to [-2, -1, 0, 1, 2]
+Z = np.array([-1.2, -0.2, 0.0, 0.2, 1.2])
+print(round_away(Z))
+
+# Alternative readable method yields identical values
+print(np.where(Z > 0, np.ceil(Z), np.floor(Z)))
 ```
 #### 30. How to find common values between two arrays? (★☆☆)
 
