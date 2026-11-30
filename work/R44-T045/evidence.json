@@ -1,0 +1,253 @@
+{
+  "actual": {
+    "fixture_input": [
+      [
+        2,
+        9
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "sorted_output": [
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        9
+      ]
+    ],
+    "tie_policy": "stable: equal keys retain input row order",
+    "tie_variations": [
+      {
+        "input": [
+          [
+            10,
+            2
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "output": [
+          [
+            11,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ]
+        ]
+      },
+      {
+        "input": [
+          [
+            20,
+            5
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            22,
+            5
+          ]
+        ],
+        "output": [
+          [
+            20,
+            5
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            22,
+            5
+          ]
+        ]
+      },
+      {
+        "input": [
+          [
+            30,
+            0
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            32,
+            3
+          ],
+          [
+            33,
+            1
+          ]
+        ],
+        "output": [
+          [
+            30,
+            0
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            32,
+            3
+          ]
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "fixture_input": [
+      [
+        2,
+        9
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "sorted_output": [
+      [
+        3,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        9
+      ]
+    ],
+    "tie_policy": "stable: equal keys retain input row order"
+  },
+  "inputs": {
+    "fixture": [
+      [
+        2,
+        9
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7
+      ]
+    ],
+    "tie_variations": [
+      [
+        [
+          10,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      [
+        [
+          20,
+          5
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          22,
+          5
+        ]
+      ],
+      [
+        [
+          30,
+          0
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          33,
+          1
+        ]
+      ]
+    ]
+  },
+  "published_example_stdout": "[[2 9]\n [1 8]\n [3 7]]\n[[3 7]\n [1 8]\n [2 9]]\nCHECK_RESULTS={\"fixture_input\": [[2, 9], [1, 8], [3, 7]], \"sorted_output\": [[3, 7], [1, 8], [2, 9]], \"tie_policy\": \"stable: equal keys retain input row order\", \"tie_variations\": [{\"input\": [[10, 2], [11, 1], [12, 2], [13, 1]], \"output\": [[11, 1], [13, 1], [10, 2], [12, 2]]}, {\"input\": [[20, 5], [21, 5], [22, 5]], \"output\": [[20, 5], [21, 5], [22, 5]]}, {\"input\": [[30, 0], [31, 3], [32, 3], [33, 1]], \"output\": [[30, 0], [33, 1], [31, 3], [32, 3]]}]}\n",
+  "source_blocks": {
+    "a59": "# Author: Steve Tjoa\n\nZ = np.array([[2, 9], [1, 8], [3, 7]])\norder = Z[:, 1].argsort(kind=\"stable\")\nprint(Z)\nprint(Z[order])",
+    "h59": "Use `np.argsort(Z[:, n], kind=\"stable\")` to sort by zero-based column `n`. A stable sort keeps rows with equal values in their original order, making ties deterministic. The example uses an explicit fixture instead of random data, so it does not alter NumPy's process-wide random state.",
+    "q59": "How to sort an array by the nth column? (\u2605\u2605\u2606)"
+  },
+  "task": "R44-T045",
+  "tool_versions": {
+    "mdutils": "1.8.1",
+    "nbformat": "5.11.1",
+    "numpy": "2.5.5",
+    "python": "3.15.2"
+  }
+}

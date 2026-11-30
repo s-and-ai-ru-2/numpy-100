@@ -613,9 +613,10 @@ print(Y)
 ```python
 # Author: Steve Tjoa
 
-Z = np.random.randint(0,10,(3,3))
+Z = np.array([[2, 9], [1, 8], [3, 7]])
+order = Z[:, 1].argsort(kind="stable")
 print(Z)
-print(Z[Z[:,1].argsort()])
+print(Z[order])
 ```
 #### 60. How to tell if a given 2D array has null columns? (★★☆)
 
