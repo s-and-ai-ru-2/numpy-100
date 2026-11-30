@@ -1,0 +1,62 @@
+{
+  "task": "R44-T041",
+  "source": "source/exercises100.ktx#a66",
+  "source_sha256": "db3c67ef9966278e24d4cdc42a922833b5e0b12a0e21fffdfbdd7eef98bd71b9",
+  "input": {
+    "shape": [
+      1,
+      3,
+      3
+    ],
+    "dtype": "uint8",
+    "rgb_pixels": [
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ]
+    ],
+    "expected_unique_colors": [
+      [
+        0,
+        0,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ]
+    ],
+    "expected_packed_values": [
+      [
+        255,
+        16711680,
+        255
+      ]
+    ]
+  },
+  "expected": {
+    "stdout": "2\n2\n",
+    "unique_color_count": 2
+  },
+  "actual": {
+    "stdout": "2\n2\n",
+    "stderr": "",
+    "returncode": 0
+  },
+  "tools": {
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "numpy": "2.5.5"
+  }
+}
