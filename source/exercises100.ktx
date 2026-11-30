@@ -401,12 +401,35 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 How to get the dates of yesterday, today and tomorrow? (★☆☆)
 
 < h33
-hint: np.datetime64, np.timedelta64
+hint: np.datetime64('today') gives day-unit datetime64[D]; add or subtract np.timedelta64(1, 'D') for calendar-aware day arithmetic (injecting an explicit ISO date avoids machine-clock dependence)
 
 < a33
-yesterday = np.datetime64('today') - np.timedelta64(1, 'D')
-today     = np.datetime64('today')
-tomorrow  = np.datetime64('today') + np.timedelta64(1, 'D')
+import numpy as np
+
+
+def adjacent_dates(reference_day=None):
+    # 'today' queries the local machine calendar date at day precision ('D');
+    # passing an ISO-8601 date string injects a deterministic date instead.
+    today = (
+        np.datetime64('today')
+        if reference_day is None
+        else np.datetime64(reference_day, 'D')
+    )
+    one_day = np.timedelta64(1, 'D')
+
+    # Calendar-aware datetime64[D] +/- timedelta64[D] handles leap days and month rollovers.
+    yesterday = today - one_day
+    tomorrow = today + one_day
+    return yesterday, today, tomorrow
+
+
+# Concrete leap-year example (inject today = '2024-03-01'):
+# intermediate today     -> 2024-03-01 (dtype: datetime64[D])
+# intermediate one_day   -> 1 days     (dtype: timedelta64[D])
+# resulting yesterday    -> 2024-02-29 (leap day handled automatically)
+# resulting tomorrow     -> 2024-03-02
+yesterday, today, tomorrow = adjacent_dates('2024-03-01')
+print(f"yesterday={yesterday}, today={today}, tomorrow={tomorrow}")
 
 < q34
 How to get all the dates corresponding to the month of July 2016? (★★☆)

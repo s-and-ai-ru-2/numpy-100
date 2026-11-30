@@ -1,0 +1,29 @@
+{
+  "task_id": "R44-T046",
+  "exercise": 33,
+  "tools": {
+    "python": "3.13.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5"
+  },
+  "inputs": {
+    "injected_today": "2024-03-01",
+    "non_leap_today": "2023-03-01",
+    "year_boundary_today": "2024-01-01"
+  },
+  "expected": {
+    "yesterday": "2024-02-29",
+    "today": "2024-03-01",
+    "tomorrow": "2024-03-02",
+    "dtype": "datetime64[D]"
+  },
+  "actual": {
+    "stdout": "yesterday=2024-02-29, today=2024-03-01, tomorrow=2024-03-02",
+    "yesterday": "2024-02-29",
+    "today": "2024-03-01",
+    "tomorrow": "2024-03-02",
+    "dtype": "datetime64[D]",
+    "mutated_stdout": "yesterday=2024-02-28, today=2024-03-01, tomorrow=2024-03-03",
+    "wrong_result_rejected": true
+  }
+}
