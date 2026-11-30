@@ -491,15 +491,27 @@ index = (np.abs(Z-v)).argmin()
 print(Z[index])
 ```
 #### 51. Create a structured array representing a position (x,y) and a color (r,g,b) (★★☆)
-`hint: dtype`
+`Define a nested dtype and use np.save and np.load to preserve the field structure as well as the values.`
 
 ```python
-Z = np.zeros(10, [ ('position', [ ('x', float),
-                                  ('y', float)]),
-                   ('color',    [ ('r', float),
-                                  ('g', float),
-                                  ('b', float)])])
-print(Z)
+from io import BytesIO
+import numpy as np
+
+record_dtype = np.dtype([
+    ("position", [("x", np.float64), ("y", np.float64)]),
+    ("color", [("r", np.float64), ("g", np.float64), ("b", np.float64)]),
+])
+records = np.zeros(1, dtype=record_dtype)
+records["position"][0] = (1.25, -2.5)
+records["color"][0] = (0.25, 0.5, 0.75)
+
+# An in-memory .npy round trip preserves nested field names and float types.
+# The fixture uses fixed values and leaves the filesystem and settings alone.
+buffer = BytesIO()
+np.save(buffer, records, allow_pickle=False)
+buffer.seek(0)
+restored = np.load(buffer, allow_pickle=False)
+print(restored.tolist())  # [((1.25, -2.5), (0.25, 0.5, 0.75))]
 ```
 #### 52. Consider a random vector with shape (100,2) representing coordinates, find point by point distances (★★☆)
 `hint: np.atleast_2d, T, np.sqrt`
