@@ -116,12 +116,20 @@ m = Z.mean()
 print(m)
 ```
 #### 15. Create a 2d array with 1 on the border and 0 inside (★☆☆)
-`hint: array[1:-1, 1:-1]`
+`hint: the interior slice is non-empty only when both dimensions are at least 3`
 
 ```python
-Z = np.ones((10,10))
-Z[1:-1,1:-1] = 0
+# The interior slice contains cells only when both dimensions are at least 3.
+Z = np.ones((4, 5), dtype=np.uint8)
+Z[1:-1, 1:-1] = 0
 print(Z)
+print("border ones:", np.count_nonzero(Z))
+print("interior zeros:", np.count_nonzero(Z[1:-1, 1:-1] == 0))
+
+# At 1x3, the row slice 1:-1 is empty, so no cells are overwritten.
+Z_small = np.ones((1, 3), dtype=np.uint8)
+Z_small[1:-1, 1:-1] = 0
+print(Z_small)
 ```
 #### 16. How to add a border (filled with 0's) around an existing array? (★☆☆)
 `hint: np.pad`
