@@ -65,7 +65,7 @@ np.nan in set([np.nan])
 #### 22. Normalize a 5x5 random matrix (★☆☆)
 `hint: (x -mean)/std`
 #### 23. Create a custom dtype that describes a color as four unsigned bytes (RGBA) (★☆☆)
-`hint: np.dtype`
+`np.dtype with four np.ubyte (uint8) fields, giving itemsize 4. Precondition: channel values must be within the uint8 range [0, 255].`
 #### 24. Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)
 `hint:`
 #### 25. Given a 1D array, negate all elements which are between 3 and 8, in place. (★☆☆)

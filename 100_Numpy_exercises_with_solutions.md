@@ -196,10 +196,24 @@ print(Z)
 
 
 ```python
+import numpy as np
+
+# Custom dtype with four unsigned 8-bit integer fields ('r', 'g', 'b', 'a')
 color = np.dtype([("r", np.ubyte),
                   ("g", np.ubyte),
                   ("b", np.ubyte),
                   ("a", np.ubyte)])
+
+print("itemsize:", color.itemsize)
+
+# Round-trip fixture: [0, 128, 255, 64] preserved as an RGBA structured record
+pixel = np.array((0, 128, 255, 64), dtype=color)
+print([int(pixel[field]) for field in ("r", "g", "b", "a")])
+
+# Smallest valid boundary case: (0, 0, 0, 0)
+# Precondition: channel inputs are bounded to uint8 range [0, 255]
+boundary_zero = np.array((0, 0, 0, 0), dtype=color)
+print([int(boundary_zero[field]) for field in ("r", "g", "b", "a")])
 ```
 #### 24. Multiply a 5x3 matrix by a 3x2 matrix (real matrix product) (★☆☆)
 
