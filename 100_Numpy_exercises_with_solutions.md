@@ -17,6 +17,10 @@ File automatically generated. See the documentation to update questions/answers/
 
 ```python
 import numpy as np
+
+print(np.arange(3).tolist())  # [0, 1, 2]
+# With start 0 and a positive step, there is no value below stop 0.
+print(np.arange(0).tolist())  # []
 ```
 #### 2. Print the numpy version and the configuration (★☆☆)
 

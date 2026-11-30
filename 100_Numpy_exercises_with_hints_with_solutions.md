@@ -13,10 +13,14 @@ free to open an issue at <https://github.com/rougier/numpy-100>.
 File automatically generated. See the documentation to update questions/answers/hints programmatically.
 
 #### 1. Import the numpy package under the name `np` (★☆☆)
-`hint: import … as`
+`Use import ... as ... to create the alias. With the default positive step, arange excludes its stop value.`
 
 ```python
 import numpy as np
+
+print(np.arange(3).tolist())  # [0, 1, 2]
+# With start 0 and a positive step, there is no value below stop 0.
+print(np.arange(0).tolist())  # []
 ```
 #### 2. Print the numpy version and the configuration (★☆☆)
 `hint: np.__version__, np.show_config)`
