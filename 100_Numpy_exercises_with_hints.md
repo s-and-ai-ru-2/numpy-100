@@ -132,7 +132,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 44. Consider a random 10x2 matrix representing cartesian coordinates, convert them to polar coordinates (★★☆)
 `hint: np.sqrt, np.arctan2`
 #### 45. Create random vector of size 10 and replace the maximum value by 0 (★★☆)
-`hint: argmax`
+`Use argmax to locate the maximum index. Note that argmax replaces only the first occurrence when maxima tie. Save and restore global random state to preserve reproducibility without side effects.`
 #### 46. Create a structured array with `x` and `y` coordinates covering the [0,1]x[0,1] area (★★☆)
 `hint: np.meshgrid`
 #### 47. Given two arrays, X and Y, construct the Cauchy matrix C (Cij =1/(xi - yj)) (★★☆)

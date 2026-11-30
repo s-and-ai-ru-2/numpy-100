@@ -434,12 +434,27 @@ print(R)
 print(T)
 ```
 #### 45. Create random vector of size 10 and replace the maximum value by 0 (★★☆)
-`hint: argmax`
+`Use argmax to locate the maximum index. Note that argmax replaces only the first occurrence when maxima tie. Save and restore global random state to preserve reproducibility without side effects.`
 
 ```python
-Z = np.random.random(10)
-Z[Z.argmax()] = 0
-print(Z)
+import numpy as np
+
+# Reproducible random generation: isolate RNG state to avoid side effects
+state = np.random.get_state()
+try:
+    np.random.seed(42)
+    Z = np.random.random(10)
+    Z[Z.argmax()] = 0
+    print(Z)
+finally:
+    np.random.set_state(state)
+
+# Documented source policy on ties: Z.argmax() returns the index of the
+# *first* maximum occurrence. For [2, 7, 3, 7], only the first 7 (index 1)
+# is replaced by 0, resulting in [2, 0, 3, 7].
+Z_tie = np.array([2, 7, 3, 7])
+Z_tie[Z_tie.argmax()] = 0
+print(Z_tie)
 ```
 #### 46. Create a structured array with `x` and `y` coordinates covering the [0,1]x[0,1] area (★★☆)
 `hint: np.meshgrid`
