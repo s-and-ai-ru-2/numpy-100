@@ -477,9 +477,23 @@ for dtype in [np.float32, np.float64]:
 
 
 ```python
-np.set_printoptions(threshold=float("inf"))
-Z = np.zeros((40,40))
-print(Z)
+import numpy as np
+
+
+def full_array_text(values):
+    # The temporary threshold fits the array and is restored on exit.
+    with np.printoptions(threshold=values.size):
+        return np.array2string(values)
+
+
+Z = np.arange(100)
+formatted = full_array_text(Z)
+print(formatted)  # All integers from 0 through 99, with no ellipsis.
+
+# tolist makes a Python list. Join its stringified values directly.
+manual = " ".join(str(value) for value in Z.tolist())
+# The NumPy representation may wrap lines. Compare the tokens.
+print("Same values:", formatted[1:-1].split() == manual.split())  # True
 ```
 #### 50. How to find the closest value (to a given scalar) in a vector? (★★☆)
 
