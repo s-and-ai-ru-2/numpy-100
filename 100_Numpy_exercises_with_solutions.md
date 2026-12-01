@@ -1274,6 +1274,15 @@ r[1:] = np.cumsum(dr)                # integrate path
 r_int = np.linspace(0, r.max(), 200) # regular spaced path
 x_int = np.interp(r_int, r, x)       # integrate path
 y_int = np.interp(r_int, r, y)
+
+# Step-by-step derivation on fixture path (0,0) -> (2,0) -> (2,2), x=[0, 2, 2], y=[0, 0, 2]:
+# 1. np.diff(x) -> [2.0, 0.0], np.diff(y) -> [0.0, 2.0]
+# 2. dr = (np.diff(x)**2 + np.diff(y)**2)**.5 -> [2.0, 2.0] (segment lengths)
+# 3. r = np.zeros_like(x) -> [0.0, 0.0, 0.0]; storing np.cumsum(dr) in r[1:] -> r = [0.0, 2.0, 4.0]
+# 4. r_int = np.linspace(0, r.max(), 5) -> [0.0, 1.0, 2.0, 3.0, 4.0] (equidistant distances)
+# 5. x_int = np.interp(r_int, r, x) -> [0.0, 1.0, 2.0, 2.0, 2.0],
+#    y_int = np.interp(r_int, r, y) -> [0.0, 0.0, 0.0, 1.0, 2.0]
+# Result: sampling at distances 0, 1, 2, 3, 4 yields (0,0), (1,0), (2,0), (2,1), (2,2).
 ```
 #### 99. Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n. (★★★)
 

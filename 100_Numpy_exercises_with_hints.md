@@ -243,7 +243,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 97. Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function (★★★)
 `hint: np.einsum`
 #### 98. Considering a path described by two vectors (X,Y), how to sample it using equidistant samples (★★★)?
-`hint: np.cumsum, np.interp`
+`hint: np.diff for segment deltas, np.cumsum for cumulative arc length r, np.linspace + np.interp to resample x and y at equidistant distances`
 #### 99. Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n. (★★★)
 `hint: np.logical_and.reduce, np.mod`
 #### 100. Compute bootstrapped 95% confidence intervals for the mean of a 1D array X (i.e., resample the elements of an array with replacement N times, compute the mean of each sample, and then compute percentiles over the means). (★★★)
