@@ -171,7 +171,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 61. Find the nearest value from a given value in an array (★★☆)
 `hint: np.abs, argmin, flat`
 #### 62. Considering two arrays with shape (1,3) and (3,1), how to compute their sum using an iterator? (★★☆)
-`hint: np.nditer`
+`hint: np.nditer([A, B, None]) broadcasts A (3,1) and B (1,3) to (3,3); None allocates the output operand at it.operands[2]`
 #### 63. Create an array class that has a name attribute (★★☆)
 `hint: class method`
 #### 64. Consider a given vector, how to add 1 to each element indexed by a second vector (be careful with repeated indices)? (★★★)
