@@ -37,10 +37,20 @@ print(Z)
 
 ```python
 Z = np.zeros((10,10))
-print("%d bytes" % (Z.size * Z.itemsize))
+# size is the number of elements; itemsize is bytes per element (set by dtype);
+# nbytes is their product: size * itemsize.
+# For np.zeros((10,10)) (float64): size=100, itemsize=8, nbytes=800.
+num_elements = Z.size
+bytes_per_element = Z.itemsize
+total_bytes = num_elements * bytes_per_element
+print("%d bytes" % total_bytes)
 
-# Simpler alternative
+# Simpler alternative: Z.nbytes equals Z.size * Z.itemsize (800)
 print("%d bytes" % Z.nbytes)
+
+# Concrete dtype comparison for shape (2, 3):
+# - int16: size=6, itemsize=2 -> nbytes = 6*2 = 12 (nbytes == size*itemsize)
+# - int64: size=6, itemsize=8 -> nbytes = 6*8 = 48 (4x the int16 array)
 ```
 #### 5. How to get the documentation of the numpy add function from the command line? (★☆☆)
 
