@@ -241,7 +241,7 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 #### 96. Given a two dimensional array, how to extract unique rows? (★★★)
 `hint: np.ascontiguousarray | np.unique`
 #### 97. Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function (★★★)
-`hint: np.einsum`
+`hint: np.einsum ('i->' scalar sum; 'i,i->i' length-n array; 'i,i' scalar inner product avoiding intermediate A*B; 'i,j->ij' n x m outer array)`
 #### 98. Considering a path described by two vectors (X,Y), how to sample it using equidistant samples (★★★)?
 `hint: np.cumsum, np.interp`
 #### 99. Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n. (★★★)

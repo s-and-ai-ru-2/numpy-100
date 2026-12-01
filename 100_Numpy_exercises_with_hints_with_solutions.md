@@ -1243,19 +1243,40 @@ uZ = np.unique(Z, axis=0)
 print(uZ)
 ```
 #### 97. Considering 2 vectors A & B, write the einsum equivalent of inner, outer, sum, and mul function (★★★)
-`hint: np.einsum`
+`hint: np.einsum ('i->' scalar sum; 'i,i->i' length-n array; 'i,i' scalar inner product avoiding intermediate A*B; 'i,j->ij' n x m outer array)`
 
 ```python
 # Author: Alex Riley
 # Make sure to read: http://ajcr.net/Basic-guide-to-einsum/
+import numpy as np
 
 A = np.random.uniform(0,1,10)
 B = np.random.uniform(0,1,10)
 
-np.einsum('i->', A)       # np.sum(A)
-np.einsum('i,i->i', A, B) # A * B
-np.einsum('i,i', A, B)    # np.inner(A, B)
-np.einsum('i,j->ij', A, B)    # np.outer(A, B)
+np.einsum('i->', A)        # np.sum(A): scalar (), no new array allocated
+np.einsum('i,i->i', A, B)  # A * B: allocates new length-n array, shape (n,)
+np.einsum('i,i', A, B)     # np.inner(A, B): scalar (), single call avoids temp A*B array
+np.einsum('i,j->ij', A, B) # np.outer(A, B): allocates new n x m array (n*m elements)
+
+# Concrete resource, type, and shape experiment (A=[1, 2], B=[3, 4], n=2, m=2):
+# - 'i->'     returns int64 scalar 3, shape () (no new array allocated).
+# - 'i,i->i'  allocates a new length-n ndarray [3, 8], shape (2,),
+#             .base is None (True), np.shares_memory == False.
+# - 'i,i'     returns int64 scalar 11, shape (); single einsum call avoids
+#             building the intermediate A * B array that np.sum(A * B) creates.
+# - 'i,j->ij' allocates a new n x m ndarray [[3, 4], [6, 8]], shape (2, 2),
+#             .base is None (True), np.shares_memory == False; memory grows
+#             with the product of the sizes (n * m elements).
+A_ex = np.array([1, 2])
+B_ex = np.array([3, 4])
+res_sum = np.einsum('i->', A_ex)
+res_mul = np.einsum('i,i->i', A_ex, B_ex)
+res_inner = np.einsum('i,i', A_ex, B_ex)
+res_outer = np.einsum('i,j->ij', A_ex, B_ex)
+print("sum:", res_sum, type(res_sum).__name__, np.shape(res_sum), "shares_memory:", np.shares_memory(res_sum, A_ex))
+print("mul:", res_mul, np.shape(res_mul), "base_is_none:", res_mul.base is None, "shares_memory:", np.shares_memory(res_mul, A_ex))
+print("inner:", res_inner, type(res_inner).__name__, np.shape(res_inner), "shares_memory:", np.shares_memory(res_inner, A_ex))
+print("outer:", res_outer.tolist(), np.shape(res_outer), "base_is_none:", res_outer.base is None, "shares_memory:", np.shares_memory(res_outer, A_ex))
 ```
 #### 98. Considering a path described by two vectors (X,Y), how to sample it using equidistant samples (★★★)?
 `hint: np.cumsum, np.interp`
