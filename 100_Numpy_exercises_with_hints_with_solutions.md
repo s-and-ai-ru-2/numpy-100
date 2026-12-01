@@ -19,11 +19,26 @@ File automatically generated. See the documentation to update questions/answers/
 import numpy as np
 ```
 #### 2. Print the numpy version and the configuration (★☆☆)
-`hint: np.__version__, np.show_config)`
+`hint: np.__version__ (str matching np.version.version), np.show_config (prints to stdout and returns None; mode="dicts" returns a dict)`
 
 ```python
 print(np.__version__)
 np.show_config()
+
+# Source contract and common misconceptions (verified on NumPy 2.0.2):
+# 1. np.version vs np.__version__:
+#    np.version is a module (type(np.version).__name__ == 'module'), whereas
+#    np.__version__ is a str equal to np.version.version.
+# 2. np.show_config() prints to stdout and returns None:
+#    With default mode="stdout", np.show_config() writes the configuration
+#    to stdout and returns None (NoneType). Calling print(np.show_config())
+#    prints the configuration followed by a trailing "None" line, and
+#    cfg = np.show_config() assigns None rather than storing the config.
+# 3. Return-type contrast (default vs mode="dicts"):
+#    - np.show_config()             -> writes to stdout, returns None
+#    - np.show_config(mode="dicts") -> writes nothing to stdout (0 chars),
+#                                      returns a dict of config sections
+#    - Passing an unsupported mode (e.g. mode="invalid") raises AttributeError.
 ```
 #### 3. Create a null vector of size 10 (★☆☆)
 `hint: np.zeros`
